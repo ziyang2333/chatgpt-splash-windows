@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob: data:; connect-src 'none'">
+<title>轨道晨曦 · 制作开屏</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d14;color:#edf1f8;font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1240px;margin:auto;padding:6vh 4vw}header,footer,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{margin-bottom:5vh}header strong{display:flex;align-items:center;gap:15px;font-size:18px;letter-spacing:2px}
+i{position:relative;display:block;border:2px solid #efcf9d;width:29px;height:29px;border-radius:50%}
+i:after{content:'';position:absolute;inset:7px -9px;border:1px solid #efcf9d;border-radius:50%;transform:rotate(-23deg)}
+section{display:grid;grid-template-columns:2fr 1fr;gap:4vw;align-items:center}article{min-width:0}
+figure{margin:0;border-radius:16px;overflow:hidden;background:#010204;border:1px solid #263142}
+canvas{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:16/10}
+h1{font-size:clamp(26px,2.1vw,36px);font-weight:600;letter-spacing:.04em;margin:5px 0}
+p,small,footer{color:#a1aebf}small,footer,.line{font-size:13px}p{margin:0 0 20px}
+label{display:block;margin:16px 0 7px}input,select,button,a{font:inherit;color:inherit}
+input,select,button{background:#161e2a;border:1px solid #334052;border-radius:9px;width:100%;padding:10px 12px}
+button,select{cursor:pointer}button:hover{filter:brightness(1.12)}button:disabled,input:disabled,select:disabled{opacity:.55;cursor:wait}
+#save{background:#f1d6ad;color:#281c14;font-weight:600;border:none;margin:26px 0 12px}
+#play{padding:6px 16px;width:auto;white-space:nowrap}.line{margin-top:14px;color:#a1aebf}
+#status{min-height:48px;font-size:13px;color:#b7c6d8;display:block}
+footer{border-top:1px solid #25303e;margin-top:6vh;padding-top:24px;flex-wrap:wrap}
+a{color:#f1d6ad}b{font-weight:500;color:#efcf9d}
+@media(max-width:850px){section{grid-template-columns:1fr}main{padding:20px 5vw}header{margin-bottom:24px}}
+</style></head>
+<body><main>
+<header><strong><i></i>轨道晨曦</strong><small>本地制作　·　Windows</small></header>
+<section><article><figure><canvas width="2560" height="1600" id="film" aria-label="轨道晨曦动态预览"></canvas></figure>
+<div class="line"><button type="button" id="play" disabled>▶　预览动画</button><span>12 秒　·　预览静音，导出有声</span></div></article>
+<aside><small>ORBIT DAWN</small><h1>写下你的名字</h1><p>空间站掠过，问候语随之显现。</p>
+<div class="row"><label for="nick">昵称</label><small>选填 · 最多 12 个字符</small></div>
+<input id="nick" maxlength="12" autocomplete="off" placeholder="留空只显示「世界与你同在」">
+<label for="size">屏幕比例与清晰度</label>
+<select id="size"><option value="1920,1080,60">16:9　·　1920 × 1080　60 fps</option><option value="2560,1600,60">16:10　·　2560 × 1600　60 fps</option><option value="2560,1440,60">16:9　·　2560 × 1440　60 fps</option><option value="1280,720,30">16:9　·　1280 × 720　30 fps</option></select>
+<button id="save" type="button" disabled>导出 MP4</button>
+<output id="status" aria-live="polite">正在准备场景。如一直没有画面，请用支持 WebGL 2 的 Edge 或 Chrome 打开，并启用图形加速。</output>
+<a id="again" download="intro.mp4" hidden>再次下载 intro.mp4</a></aside></section>
+<footer><span>把导出的视频放进 <b>media</b> 文件夹，文件名保持为 <b>intro.mp4</b>。</span><span>渲染在本机完成，昵称不会上传。</span></footer>
+</main>
+<script src="editor/assets.js"></script><script src="editor/scene.js"></script><script src="editor/export.js"></script>
+<script src="editor/ui.js"></script></body></html>

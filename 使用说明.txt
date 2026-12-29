@@ -1,0 +1,16 @@
+轨道晨曦　｜　Windows 版 ChatGPT 开屏动画
+
+请完整解压到固定文件夹。需要 Microsoft Store 版 ChatGPT 和 .NET Framework 4.8。
+
+先双击 Preview.cmd 试看。使用 Create-Shortcut.cmd 创建桌面入口，或用 Open-ChatGPT.cmd 打开。
+已经打开或最小化时不重复播放。托盘和随登录启动都是可选的，详情见 README.md。
+
+添加自己的名字
+1. 用 Edge 或 Chrome 打开 editor.html，输入昵称，留空即无名版。
+2. 选屏幕比例，预览后点「导出 MP4」，等待下载完成。
+3. 把视频放到本文件夹里的 media 目录，改名为 intro.mp4。
+4. 想轮换就另外导出 intro-2.mp4 和 intro-3.mp4。移走自定义视频即可恢复默认。
+5. 用 Preview.cmd 看看效果。私人视频里的昵称可见，分享前请检查。
+
+程序未签名。源码可自行构建。代码许可见 LICENSE，画面和音效许可见 ASSETS.md。
+非官方个人项目。

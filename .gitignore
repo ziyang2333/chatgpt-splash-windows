@@ -1,0 +1,15 @@
+*.exe
+*.pdb
+*.zip
+*.lnk
+*.bak
+*.log
+*.mp4
+!media/default.mp4
+next.txt
+frame.txt
+test-only*/
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini

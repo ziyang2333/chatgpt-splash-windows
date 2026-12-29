@@ -1,0 +1,8 @@
+* text=auto
+*.cmd text eol=crlf
+*.cs text eol=crlf
+*.mp4 binary
+*.ico binary
+*.png binary
+*.jpg binary
+editor/assets.js -diff
